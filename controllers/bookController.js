@@ -5,7 +5,7 @@ export const getAllBooks = async (req,res) => {
         const books = await Book.find()
         res.status(200).json(books)
     } catch (error) {
-        res.error.status(500).json({error:error.Message})
+        res.status(500).json({error:error.Message})
     }
 };
 
@@ -14,7 +14,7 @@ export const getBookById = async (req,res) => {
         const book = await Book.findById(req.params.id)
         res.status(200).json(book)
     } catch (error) {
-        res.error.status(500).json({error:error.Message})
+        res.status(500).json({error:error.Message})
     }
 };
 
