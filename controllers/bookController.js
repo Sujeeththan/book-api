@@ -23,7 +23,7 @@ export const createBook = async (req,res) => {
         const newBook = new Book.create(req.body)
         const savedBook = await newBook.save()
 
-        res.json({Message: "book create successfully", book:savedBook})
+        res.json({Message: "Book Create Successfully", book:savedBook})
     } catch (error) {
         res.status(500).json({error:error})
     }
@@ -39,9 +39,9 @@ export const deleteBook = async (req,res) => {
       try {
           const book = await Book.findByIdAndDelete(req.params.id)
           if(!book) {
-            return res.status(404).json({Message:"Book not found"})
+            return res.status(404).json({Message:"Book Not Found"})
           }
-        res.json({Message:"Book deleed successfully"})
+        res.json({Message:"Book Deleed Successfully"})
       } catch (error) {
         res.json({error:error})
       }
