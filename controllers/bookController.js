@@ -12,23 +12,37 @@ export const getAllBooks = async (req,res) => {
 export const getBookById = async (req,res) => {
     try {
         const book = await Book.findById(req.params.id)
+        res.status(200).json(book)
     } catch (error) {
-        
+        res.error.status(500).json({error:error.Message})
     }
-}
+};
 
 export const createBook = async (req,res) => {
     try {
-        
+        const newBook = new Book.create(req.body)
+        const savedBook = await newBook.save()
+
+        res.json({Message: "book create successfully", book:savedBook})
     } catch (error) {
-        
+        res.status(500).json({error:error})
     }
-}
+};
+
+export const updateBook = async (req,res) => {
+        const book = await Book.findByIdAndUpdate(req.params.id)
+        res.json(book)
+};
+
 
 export const deleteBook = async (req,res) => {
-    try {
-        
-    } catch (error) {
-        
-    }
-}
+      try {
+          const book = await Book.findByIdAndDelete(req.params.id)
+          if(!book) {
+            return res.status(404).json({Message:"Book not found"})
+          }
+        res.json({Message:"Book deleed successfully"})
+      } catch (error) {
+        res.json({error:error})
+      }
+};
