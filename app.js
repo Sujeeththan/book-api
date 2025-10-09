@@ -24,5 +24,5 @@ connectDB();
 // Use routs
 app.use('/api/books', bookRoutes);
 
-const PORT = 4000;
+const PORT = 2000;
 app.listen(PORT, () => console.log(`Server is running in http://localhost:${PORT}`));
