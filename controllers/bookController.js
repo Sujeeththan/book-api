@@ -39,8 +39,8 @@ export const updateBook = async (req,res) => {
             return res.status(404).json({Message: "Book Not Found"});
         }
 
-        const bookUpdate = await Book.findByIdAndUpdate(id, req.body, {new:true})
-        res.status(201).json(bookUpdate)
+        const bookUpdate = await Book.findByIdAndUpdate(id, req.body)
+        res.status(201).json({Message:"Book Update Successfully", Book:bookUpdate})
    } catch (error) {
      res.status(500).json({error:error})
    }
