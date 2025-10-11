@@ -12,9 +12,15 @@ export const getAllBooks = async (req,res) => {
 export const getBookById = async (req,res) => {
     try {
         const book = await Book.findById(req.params.id)
+        if(!book) {
+        res.status(404).json({Message:'Book Not Found'})
+        }
         res.status(200).json(book)
     } catch (error) {
-        res.status(500).json({error:error.Message})
+       if(error._id === 'CastError') {
+       return res.status(500).json({Message:"Invalid Book ID Format"})
+       }
+       
     }
 };
 
@@ -23,7 +29,7 @@ export const createBook = async (req,res) => {
         const newBook = new Book(req.body)
         const savedBook = await newBook.save()
       if(!newBook){
-        return res.status(404).json({Message:"Book Not Created"})
+        return res.status(404).json({Message:"Book Not Found"})
       }
         res.json({Message: "Book Create Successfully", book: savedBook})
     } catch (error) {
@@ -36,7 +42,7 @@ export const updateBook = async (req,res) => {
      const id = req.params.id;
         const book = await Book.findOne({_id:id});
         if(!book) {
-            return res.status(404).json({Message: "Book Not Found"});
+            return res.status(404).json({Message: "Book Not Update"});
         }
 
         const bookUpdate = await Book.findByIdAndUpdate(id, req.body)
