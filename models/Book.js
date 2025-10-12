@@ -4,32 +4,32 @@ const bookSchema = new mongoose.Schema({
   title: { 
     type: String, 
     required:true, 
-    default: 'hahaha',
+    default: 'hahaha'
    },
 
   author: {
      type: String,
-      required:true,
+      required:true
      },
 
   genre:{
     type: String,
-     required:true,
+     required:true
     },
 
   publishedYear: {
      type: Number,
-      min:1000,
+      min:1000
     },
 
   price: {
      type:Number,
-      min:0 ,
+      min:0 
     },
 
   inStock: {
     type:Boolean,
-      default: true,
+      default: true
     },
 
 });
