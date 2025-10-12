@@ -29,7 +29,7 @@ export const createBook = async (req,res) => {
         const newBook = new Book(req.body)
         const savedBook = await newBook.save()
       if(!newBook){
-        return res.status(404).json({Message:"Book Not Found"})
+        return res.status(404).json({Message:"Book Not Created"})
       }
         res.json({Message: "Book Create Successfully", book: savedBook})
     } catch (error) {
