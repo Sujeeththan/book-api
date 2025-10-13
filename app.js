@@ -10,14 +10,11 @@ app.use(express.json());
 // db connection
 const connectDB = async () => {
    try {
-       await mongoose
-        .connect('mongodb://127.0.0.1:27017/book_management')
-        .then(() => console.log('DB Connected Successfully'));
+       await mongoose.connect('mongodb://127.0.0.1:27017/book_management')
+        console.log("DB connect")    
 } catch (error) {
         console.log(`Error: ${error}`);
-        
 };
-
 };
 connectDB();
 
