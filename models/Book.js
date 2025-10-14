@@ -4,7 +4,8 @@ const bookSchema = new mongoose.Schema({
   title: { 
     type: String, 
     required:true, 
-    default: 'hahaha'
+    default: 'hahaha',
+    trim:true
    },
 
   author: {
@@ -31,7 +32,8 @@ const bookSchema = new mongoose.Schema({
     type:Boolean,
       default: true
     },
-
+  }, {
+     timestamps:true, 
 });
 
 export default mongoose.model('book', bookSchema);
