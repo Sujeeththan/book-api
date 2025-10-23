@@ -1,4 +1,6 @@
+import cors from "cors";
 import express from 'express';
+
 import mongoose from 'mongoose';
 import bookRoutes from './routes/bookRoutes.js';
 
@@ -6,6 +8,7 @@ const app = express();
 
 // Middleware to parse JSON
 app.use(express.json());
+app.use(cors())
 
 // db connection
 const connectDB = async () => {
